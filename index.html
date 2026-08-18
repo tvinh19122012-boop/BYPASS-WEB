@@ -1,191 +1,97 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bypass Gaming System</title>
-    <style>
-        body {
-            background-color: #0a0a0c;
-            color: #00f2ff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        .container {
-            background: #16161a;
-            padding: 25px;
-            border: 2px solid #6200ff;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(98, 0, 255, 0.5);
-            width: 90%;
-            max-width: 420px;
-            margin: 20px 0;
-        }
-        h2 { text-transform: uppercase; letter-spacing: 2px; font-size: 1.3rem; margin-top: 0; }
-        select, input {
-            width: 85%;
-            padding: 10px;
-            margin: 8px 0;
-            background: #0a0a0c;
-            border: 1px solid #00f2ff;
-            color: white;
-            border-radius: 5px;
-            outline: none;
-            box-sizing: border-box;
-        }
-        button {
-            padding: 10px 20px;
-            background: linear-gradient(45deg, #6200ff, #00f2ff);
-            border: none;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: 0.3s;
-            margin-top: 5px;
-        }
-        button:hover { transform: scale(1.03); box-shadow: 0 0 10px #00f2ff; }
-        #output { margin-top: 15px; word-wrap: break-word; color: #fff; font-size: 0.95rem; }
+<script>
+    document.addEventListener("DOMContentLoaded", loadHistory);
+
+    function toggleInput() {
+        const selectedTool = document.getElementById('toolSelect').value;
+        const inputGroup = document.getElementById('inputGroup');
+        inputGroup.style.display = (selectedTool === 'zenny') ? "none" : "block";
+    }
+
+    async function runTool() {
+        const selectedTool = document.getElementById('toolSelect').value;
+        const output = document.getElementById('output');
         
-        /* CSS cho phần lịch sử key */
-        .history-box {
-            margin-top: 20px;
-            text-align: left;
-            border-top: 1px dashed #444;
-            padding-top: 10px;
-            max-height: 150px;
-            overflow-y: auto;
-        }
-        .history-box h4 { font-size: 0.9rem; margin: 5px 0; color: #bbb; text-align: center; }
-        .history-item {
-            background: #101014;
-            padding: 6px 10px;
-            margin-bottom: 5px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid #333;
-        }
-        .history-item span { color: #00ff41; font-family: monospace; }
-        .clear-btn { background: #ff3e3e; padding: 2px 6px; font-size: 0.75rem; margin: 0; }
-    </style>
-</head>
-<body>
+        let apiEndpoint = '';
+        let payload = {};
 
-    <div class="container">
-        <h2>Bypass Tool Pro</h2>
-        
-        <select id="toolSelect" onchange="toggleInput()">
-            <option value="zenny">1. Zenny Bypass (Tự động)</option>
-            <option value="mth">2. MTH Team Bypass (Dán Link Cad)</option>
-        </select>
-        <br>
+        // Tạo ID tạm cho tác vụ để cập nhật trạng thái
+        const taskId = Date.now().toString();
 
-        <div id="inputGroup" style="display: none;">
-            <input type="text" id="inputVal" placeholder="Dán link Jirviral (có ?cad=...)">
-        </div>
-        
-        <button onclick="runTool()">KÍCH HOẠT BYPASS</button>
-        <div id="output"></div>
-
-        <!-- Bảng lịch sử Key -->
-        <div class="history-box">
-            <h4>Lịch sử Key đã lấy</h4>
-            <div id="historyList"></div>
-            <button class="clear-btn" onclick="clearHistory()" style="width: 100%; margin-top: 5px;">Xóa lịch sử</button>
-        </div>
-    </div>
-
-    <script>
-        // Tải lịch sử khi vừa mở trang
-        document.addEventListener("DOMContentLoaded", loadHistory);
-
-        function toggleInput() {
-            const selectedTool = document.getElementById('toolSelect').value;
-            const inputGroup = document.getElementById('inputGroup');
-            inputGroup.style.display = (selectedTool === 'zenny') ? "none" : "block";
-        }
-
-        async function runTool() {
-            const selectedTool = document.getElementById('toolSelect').value;
-            const output = document.getElementById('output');
-            
-            let apiEndpoint = '';
-            let payload = {};
-
-            if (selectedTool === 'zenny') {
-                output.innerHTML = "<span style='color: #ffeb3b;'>Máy chủ đang Bypass link cho bạn, quay lại sau 3 phút nhé!</span>";
-                apiEndpoint = 'https://bypass-obg8.onrender.com/run-tool';
-                payload = { seller: 'zennymod1', game: 'noroot' };
-            } else {
-                const urlVal = document.getElementById('inputVal').value.trim();
-                if (!urlVal) {
-                    output.innerHTML = "<span style='color: #ff3e3e;'>Vui lòng dán link có chứa ?cad=...</span>";
-                    return;
-                }
-                output.innerHTML = "<span style='color: #ffeb3b;'>Máy chủ đang Bypass link cho bạn, quay lại sau 5 phút nhé!</span>";
-                apiEndpoint = 'https://bypass-mth-1.onrender.com/run-tool-mth';
-                payload = { url: urlVal, seller: 'zennymod1', game: 'noroot' };
-            }
-
-            try {
-                let response = await fetch(apiEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                let data = await response.json();
-                if(data.status === 'success') {
-                    output.innerHTML = "<p style='color: #00ff41;'>Thành công!</p><p style='font-size: 1.1em; font-weight: bold; background: #000; padding: 10px; border-radius: 5px; border: 1px dashed #00ff41;'>" + data.key + "</p>";
-                    saveHistory(selectedTool.toUpperCase(), data.key);
-                } else {
-                    output.innerHTML = "<p style='color: #ff3e3e;'>Lỗi: " + data.message + "</p>";
-                }
-            } catch (err) {
-                output.innerText = "Lỗi kết nối máy chủ! Hãy thử lại.";
-            }
-        }
-
-        function saveHistory(type, key) {
-            let history = JSON.parse(localStorage.getItem('bypass_history')) || [];
-            let time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            history.unshift({ type: type, key: key, time: time });
-            if (history.length > 10) history.pop(); // Giữ tối đa 10 key gần nhất
-            localStorage.setItem('bypass_history', JSON.stringify(history));
-            loadHistory();
-        }
-
-        function loadHistory() {
-            let historyList = document.getElementById('historyList');
-            let history = JSON.parse(localStorage.getItem('bypass_history')) || [];
-            
-            if (history.length === 0) {
-                historyList.innerHTML = "<div style='text-align: center; color: #666; font-size: 0.8rem;'>Chưa có lịch sử nào</div>";
+        if (selectedTool === 'zenny') {
+            apiEndpoint = 'https://bypass-obg8.onrender.com/run-tool';
+            payload = { seller: 'zennymod1', game: 'noroot' };
+            output.innerHTML = "<span style='color: #ffeb3b;'>Đang xử lý Zenny Bypass...</span>";
+        } else {
+            const urlVal = document.getElementById('inputVal').value.trim();
+            if (!urlVal) {
+                output.innerHTML = "<span style='color: #ff3e3e;'>Vui lòng dán link!</span>";
                 return;
             }
+            apiEndpoint = 'https://bypass-mth-1.onrender.com/run-tool-mth';
+            payload = { url: urlVal, seller: 'zennymod1', game: 'noroot' };
+            output.innerHTML = "<span style='color: #ffeb3b;'>Đang xử lý MTH Bypass...</span>";
+        }
 
-            let html = "";
-            history.forEach(item => {
-                html += `<div class="history-item">
-                    <div><b>[${item.type}]</b> <span style="font-size:0.75rem; color:#888;">(${item.time})</span><br><span>${item.key}</span></div>
-                </div>`;
+        // Lưu trạng thái "Đang Bypass" vào lịch sử trước
+        updateHistory(taskId, selectedTool.toUpperCase(), "Đang Bypass...", "pending");
+
+        try {
+            let response = await fetch(apiEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
             });
-            historyList.innerHTML = html;
-        }
 
-        function clearHistory() {
-            localStorage.removeItem('bypass_history');
-            loadHistory();
+            let data = await response.json();
+            if(data.status === 'success') {
+                output.innerHTML = "<p style='color: #00ff41;'>Thành công!</p><p style='font-size: 1.1em; font-weight: bold; background: #000; padding: 10px; border-radius: 5px; border: 1px dashed #00ff41;'>" + data.key + "</p>";
+                updateHistory(taskId, selectedTool.toUpperCase(), data.key, "success");
+            } else {
+                output.innerHTML = "<p style='color: #ff3e3e;'>Thất bại: " + data.message + "</p>";
+                updateHistory(taskId, selectedTool.toUpperCase(), "Thất bại", "failed");
+            }
+        } catch (err) {
+            output.innerText = "Lỗi kết nối máy chủ!";
+            updateHistory(taskId, selectedTool.toUpperCase(), "Lỗi mạng", "failed");
         }
-    </script>
-</body>
-</html>
+    }
+
+    // Hàm cập nhật hoặc thêm mới vào lịch sử
+    function updateHistory(id, type, key, status) {
+        let history = JSON.parse(localStorage.getItem('bypass_history')) || [];
+        let time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        
+        // Tìm xem có tác vụ đang pending không để cập nhật
+        let index = history.findIndex(item => item.id === id);
+        if (index !== -1) {
+            history[index] = { id, type, key, time, status };
+        } else {
+            history.unshift({ id, type, key, time, status });
+        }
+        
+        if (history.length > 15) history.pop();
+        localStorage.setItem('bypass_history', JSON.stringify(history));
+        loadHistory();
+    }
+
+    function loadHistory() {
+        let historyList = document.getElementById('historyList');
+        let history = JSON.parse(localStorage.getItem('bypass_history')) || [];
+        
+        let html = "";
+        history.forEach(item => {
+            let color = item.status === 'success' ? '#00ff41' : (item.status === 'pending' ? '#ffeb3b' : '#ff3e3e');
+            html += `<div class="history-item">
+                <div><b>[${item.type}]</b> <span style="font-size:0.7rem; color:#888;">${item.time}</span><br>
+                <span style="color:${color}">${item.key}</span></div>
+            </div>`;
+        });
+        historyList.innerHTML = html || "<div style='color: #666; font-size: 0.8rem;'>Chưa có lịch sử</div>";
+    }
+
+    function clearHistory() {
+        localStorage.removeItem('bypass_history');
+        loadHistory();
+    }
+</script>
+
