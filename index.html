@@ -189,3 +189,89 @@
     </script>
 </body>
 </html>
+￼EnterYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bypass Gaming System</title>
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #00f2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: #16161a;
+            padding: 25px;
+            border: 2px solid #6200ff;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(98, 0, 255, 0.5);
+            width: 90%;
+            max-width: 420px;
+            margin: 20px 0;
+        }
+        h2 { text-transform: uppercase; letter-spacing: 2px; font-size: 1.3rem; margin-top: 0; }
+        select, input {
+            width: 85%;
+            padding: 10px;
+            margin: 8px 0;
+            background: #0a0a0c;
+            border: 1px solid #00f2ff;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #6200ff, #00f2ff);
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+        button:hover { transform: scale(1.03); box-shadow: 0 0 10px #00f2ff; }
+        #output { margin-top: 15px; word-wrap: break-word; color: #fff; font-size: 0.95rem; }
+        
+        /* CSS cho phần lịch sử key */
+        .history-box {
+            margin-top: 20px;
+            text-align: left;
+            border-top: 1px dashed #444;
+            padding-top: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .history-box h4 { font-size: 0.9rem; margin: 5px 0; color: #bbb; text-align: center; }
+        .history-item {
+            background: #101014;
+            padding: 6px 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+        }
+        .history-item span { color: #00ff41; font-family: monospace; }
+        .clear-btn { background: #ff3e3e; padding: 2px 6px; font-size: 0.75rem; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Bypass Tool Pro</h2>
+        
+        <select id="toolSelect" onchange="toggleInput()">
