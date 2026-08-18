@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bypass Gaming System</title>
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #00f2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: #16161a;
+            padding: 30px;
+            border: 2px solid #6200ff;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(98, 0, 255, 0.5);
+            width: 90%;
+            max-width: 400px;
+        }
+        h2 { text-transform: uppercase; letter-spacing: 2px; }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #0a0a0c;
+            border: 1px solid #00f2ff;
+            color: white;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #6200ff, #00f2ff);
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.1); box-shadow: 0 0 10px #00f2ff; }
+        #output { margin-top: 20px; word-wrap: break-word; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Bypass Tool Pro</h2>
+        <input type="text" id="seller" placeholder="Nhập Seller ID" value="zennymod1">
+        <br>
+        <button onclick="runTool()">KÍCH HOẠT BYPASS</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        async function runTool() {
+            const seller = document.getElementById('seller').value;
+            const output = document.getElementById('output');
+            output.innerText = "Đang kết nối tới server... Vui lòng chờ.";
+
+            try {
+                // Link API của bạn
+                let response = await fetch('https://bypass-obg8.onrender.com/run-tool', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ seller: seller, game: 'noroot' })
+                });
+
+                let data = await response.json();
+                if(data.status === 'success') {
+                    output.innerHTML = "<p style='color: #00ff41;'>Thành công!</p><p style='font-size: 1.2em; font-weight: bold;'>" + data.key + "</p>";
+                } else {
+                    output.innerHTML = "<p style='color: #ff3e3e;'>Lỗi: " + data.message + "</p>";
+                }
+            } catch (err) {
+                output.innerText = "Lỗi kết nối máy chủ! Hãy thử lại.";
+            }
+        }
+    </script>
+</body>
+</html>
