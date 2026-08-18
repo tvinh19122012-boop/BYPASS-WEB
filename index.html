@@ -3,71 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bypass Gaming System</title>
+    <title>Bypass Gaming Pro v4</title>
     <style>
-        body {
-            background-color: #0a0a0c;
-            color: #00f2ff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        .container {
-            background: #16161a;
-            padding: 30px;
-            border: 2px solid #6200ff;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(98, 0, 255, 0.5);
-            width: 90%;
-            max-width: 400px;
-        }
-        h2 { text-transform: uppercase; letter-spacing: 2px; }
-        input {
-            width: 80%;
-            padding: 10px;
-            margin: 10px 0;
-            background: #0a0a0c;
-            border: 1px solid #00f2ff;
-            color: white;
-            border-radius: 5px;
-        }
-        button {
-            padding: 10px 20px;
-            background: linear-gradient(45deg, #6200ff, #00f2ff);
-            border: none;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-        button:hover { transform: scale(1.1); box-shadow: 0 0 10px #00f2ff; }
-        #output { margin-top: 20px; word-wrap: break-word; color: #fff; }
+        body { background: #0a0a0c; color: #00f2ff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: #16161a; padding: 25px; border: 2px solid #6200ff; border-radius: 15px; width: 90%; max-width: 400px; margin-top: 40px; }
+        h2 { text-align: center; font-size: 1.4em; letter-spacing: 1px; }
+        label { font-size: 0.85em; color: #aaa; display: block; margin-top: 10px; text-align: left; }
+        input, select { width: 100%; padding: 10px; margin: 5px 0 15px 0; background: #0a0a0c; border: 1px solid #00f2ff; color: white; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: linear-gradient(45deg, #6200ff, #00f2ff); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 5px; transition: 0.2s; }
+        button:hover { opacity: 0.9; }
+        #output, #history { margin-top: 20px; padding: 15px; border-top: 1px solid #333; text-align: center; }
+        .history-item { font-size: 0.85em; color: #aaa; margin-bottom: 6px; padding: 5px; border-bottom: 1px solid #222; text-align: left; word-break: break-all; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h2>Bypass Tool Pro</h2>
-        <input type="text" id="seller" placeholder="Nhập Seller ID" value="zennymod1">
-        <br>
-        <button onclick="runTool()">KÍCH HOẠT BYPASS</button>
+        <h2>BYPASS MULTI-TOOL</h2>
+        
+        <label for="toolSelect">Chọn công cụ Bypass:</label>
+        <select id="toolSelect" onchange="checkToolStatus()">
+            <option value="keycheater">1. KeyCheater (Hoạt động)</option>
+            <option value="mth">2. Mth Team Bypass (Đang Bảo Trì)</option>
+            <option value="realping">3. Bypass RealPing (Đang Bảo Trì)</option>
+        </select>
+
+        <label for="seller">Nhập Seller ID:</label>
+        <input type="text" id="seller" value="zennymod1">
+        
+        <button id="actionBtn" onclick="runTool()">KÍCH HOẠT BYPASS</button>
+        
         <div id="output"></div>
+
+        <div id="history">
+            <h3 style="font-size: 1em; text-align: left; margin-bottom: 10px;">Lịch sử Bypass gần đây</h3>
+            <div id="historyList"></div>
+        </div>
     </div>
 
     <script>
+        window.onload = loadHistory;
+
+        // Xử lý đổi trạng thái nút bấm khi chọn tool đang bảo trì
+        function checkToolStatus() {
+            const tool = document.getElementById('toolSelect').value;
+            const btn = document.getElementById('actionBtn');
+            const output = document.getElementById('output');
+
+            if (tool === 'mth' || tool === 'realping') {
+                btn.disabled = true;
+                btn.style.background = '#444';
+                btn.style.cursor = 'not-allowed';
+                output.innerHTML = "<span style='color: #ff3e3e;'>Hệ thống này đang bảo trì, vui lòng chọn công cụ khác!</span>";
+            } else {
+                btn.disabled = false;
+                btn.style.background = 'linear-gradient(45deg, #6200ff, #00f2ff)';
+                btn.style.cursor = 'pointer';
+                output.innerHTML = "";
+            }
+        }
+
         async function runTool() {
+            const tool = document.getElementById('toolSelect').value;
+            if (tool !== 'keycheater') {
+                alert('Công cụ này đang bảo trì!');
+                return;
+            }
+
             const seller = document.getElementById('seller').value;
             const output = document.getElementById('output');
-            output.innerText = "Đang kết nối tới server... Vui lòng chờ.";
+            output.innerHTML = "<span style='color: #ffeb3b;'>Đang xử lý ngầm, vui lòng chờ...</span>";
 
             try {
-                // Link API của bạn
                 let response = await fetch('https://bypass-obg8.onrender.com/run-tool', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -76,13 +83,34 @@
 
                 let data = await response.json();
                 if(data.status === 'success') {
-                    output.innerHTML = "<p style='color: #00ff41;'>Thành công!</p><p style='font-size: 1.2em; font-weight: bold;'>" + data.key + "</p>";
+                    output.innerHTML = "<strong>KEY THÀNH CÔNG:</strong><br><span style='color:lime; font-size:1.2em;'>" + data.key + "</span>";
+                    saveToHistory(data.key, seller);
                 } else {
-                    output.innerHTML = "<p style='color: #ff3e3e;'>Lỗi: " + data.message + "</p>";
+                    output.innerHTML = "<span style='color: #ff3e3e;'>Lỗi: " + data.message + "</span>";
                 }
-            } catch (err) {
-                output.innerText = "Lỗi kết nối máy chủ! Hãy thử lại.";
+            } catch (err) { 
+                output.innerHTML = "<span style='color: #ff3e3e;'>Lỗi kết nối máy chủ Render!</span>"; 
             }
+        }
+
+        function saveToHistory(key, seller) {
+            let history = JSON.parse(localStorage.getItem('bypassHistory') || "[]");
+            history.unshift({key: key, seller: seller, time: new Date().toLocaleTimeString()});
+            if(history.length > 5) history.pop();
+            localStorage.setItem('bypassHistory', JSON.stringify(history));
+            loadHistory();
+        }
+
+        function loadHistory() {
+            let history = JSON.parse(localStorage.getItem('bypassHistory') || "[]");
+            const list = document.getElementById('historyList');
+            if(history.length === 0) {
+                list.innerHTML = "<div class='history-item' style='color:#666;'>Chưa có lịch sử nào.</div>";
+                return;
+            }
+            list.innerHTML = history.map(item => 
+                `<div class='history-item'>[${item.time}] <b>${item.seller}</b><br>Key: <span style='color:#00f2ff;'>${item.key}</span></div>`
+            ).join('');
         }
     </script>
 </body>
