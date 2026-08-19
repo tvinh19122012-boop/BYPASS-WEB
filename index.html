@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảo trì · Quay lại sau</title>
+  <!-- Google Font & Font Awesome cho icon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 30%, #0b0e1a, #03050b);
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* hiệu ứng nền chuyển động tinh tế */
+    .bg-glow {
+      position: fixed;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88, 130, 255, 0.08) 0%, transparent 70%);
+      top: -10%;
+      right: -10%;
+      z-index: 0;
+      animation: floatGlow 18s infinite alternate ease-in-out;
+    }
+
+    .bg-glow-2 {
+      position: fixed;
+      width: 50vmax;
+      height: 50vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 100, 200, 0.06) 0%, transparent 70%);
+      bottom: -10%;
+      left: -10%;
+      z-index: 0;
+      animation: floatGlow 22s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, 6%) scale(1.1); }
+    }
+
+    /* thẻ chính – nổi bật, sang trọng */
+    .main-card {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      width: 100%;
+      background: rgba(18, 24, 40, 0.65);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 3.5rem;
+      padding: 3.5rem 3rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .main-card:hover {
+      transform: scale(1.01);
+    }
+
+    /* biểu tượng trạng thái */
+    .status-icon {
+      display: inline-block;
+      background: rgba(255, 215, 100, 0.12);
+      padding: 1.2rem 1.8rem;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 215, 100, 0.15);
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .status-icon i {
+      font-size: 3.2rem;
+      color: #fbbf5a;
+      filter: drop-shadow(0 0 12px rgba(255, 200, 80, 0.3));
+      animation: pulseIcon 2.4s infinite;
+    }
+
+    @keyframes pulseIcon {
+      0% { opacity: 0.7; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 0.7; transform: scale(0.98); }
+    }
+
+    /* DÒNG CHỮ TO – yêu cầu chính */
+    .big-title {
+      font-size: clamp(3.2rem, 13vw, 5.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      margin-bottom: 1.2rem;
+      word-break: break-word;
+    }
+
+    .big-title span {
+      background: linear-gradient(135deg, #f6e6b0, #fbbf5a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      padding: 0 0.1em;
+    }
+
+    /* dòng phụ mềm mại */
+    .sub-message {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 400;
+      color: rgba(220, 230, 255, 0.8);
+      background: rgba(0, 0, 0, 0.2);
+      display: inline-block;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      letter-spacing: 0.4px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    /* nút hành động – quay lại */
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: linear-gradient(145deg, #fbbf5a, #f59e2e);
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0b0e1a;
+      box-shadow: 0 10px 30px -8px rgba(251, 191, 90, 0.3);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      margin-top: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    .action-button i {
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+
+    .action-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -6px rgba(251, 191, 90, 0.5);
+      background: linear-gradient(145deg, #fccf7a, #f7a82e);
+      color: #000;
+    }
+
+    .action-button:hover i {
+      transform: translateX(-6px);
+    }
+
+    .action-button:active {
+      transform: scale(0.96);
+    }
+
+    /* footer nhẹ nhàng */
+    .footer-note {
+      margin-top: 3rem;
+      color: rgba(180, 195, 255, 0.25);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      font-weight: 400;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-note i {
+      font-size: 0.7rem;
+      opacity: 0.5;
+    }
+
+    /* linh hoạt màn hình nhỏ */
+    @media (max-width: 550px) {
+      .main-card {
+        padding: 2rem 1.5rem;
+        border-radius: 2.5rem;
+      }
+      .big-title {
+        font-size: 2.8rem;
+      }
+      .action-button {
+        padding: 0.7rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* hiệu ứng shimmer nhẹ cho chữ */
+    .shimmer {
+      background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,240,0.2) 50%, rgba(255,255,255,0.0) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5s infinite linear;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* thêm chi tiết cầu kỳ: đường viền chấm động */
+    .border-dots {
+      position: absolute;
+      inset: 0;
+      border-radius: 3.5rem;
+      padding: 2px;
+      background: conic-gradient(from 0deg, transparent, rgba(255,215,100,0.1), transparent, rgba(255,215,100,0.1), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- hiệu ứng nền -->
+  <div class="bg-glow"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- thẻ chính -->
+  <div class="main-card" style="position: relative;">
+    <div class="border-dots"></div>
+
+    <!-- icon trạng thái -->
+    <div class="status-icon">
+      <i class="fas fa-tools"></i>
+    </div>
+
+    <!-- DÒNG CHỮ TO – yêu cầu trung tâm -->
+    <h1 class="big-title">
+      <span>TÍNH NĂNG NÀY</span><br>
+      <span style="background: linear-gradient(135deg, #ffe29f, #ffb347); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ĐANG BẢO TRÌ</span>
+    </h1>
+    <h1 class="big-title" style="font-size: clamp(2.2rem, 9vw, 3.8rem); margin-top: -0.2rem; font-weight: 700; letter-spacing: 0.02em;">
+      <span style="background: linear-gradient(135deg, #b9cbff, #7c9aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">VUI LÒNG QUAY LẠI SAU</span>
+    </h1>
+
+    <!-- dòng phụ -->
+    <div class="sub-message">
+      <i class="fas fa-clock" style="margin-right: 10px; opacity: 0.7;"></i> 
+      Chúng tôi đang nâng cấp để phục vụ bạn tốt hơn
+    </div>
+
+    <!-- nút hành động "quay lại" (giả lập) -->
+    <a href="#" class="action-button" onclick="alert('🚧 Trang chủ sẽ tải lại sau vài giây. Cảm ơn bạn đã kiên nhẫn!');">
+      <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+    </a>
+
+    <!-- footer nhẹ, thêm dấu ấn -->
+    <div class="footer-note">
+      <span><i class="fas fa-circle" style="color: #fbbf5a; font-size: 0.4rem;"></i> Đội ngũ phát triển</span>
+      <span><i class="fas fa-code"></i> Bảo trì theo lịch</span>
+      <span><i class="fas fa-shield-alt"></i> Phiên bản 3.2.1</span>
+    </div>
+  </div>
+
+  <!-- thêm hiệu ứng nhỏ khi tải -->
+  <script>
+    (function() {
+      // xử lý nút "quay lại" giả lập – chỉ mang tính tương tác
+      const btn = document.querySelector('.action-button');
+      if (btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          // hiệu ứng feedback nhẹ
+          this.style.transform = 'scale(0.94)';
+          setTimeout(() => { this.style.transform = ''; }, 200);
+          // thông báo (đã có alert trong onclick, nhưng vẫn giữ)
+        });
+      }
+
+      // thêm hiệu ứng shimmer lên dòng "VUI LÒNG QUAY LẠI SAU" (tùy chọn)
+      const lastTitle = document.querySelector('.big-title:last-child span');
+      if (lastTitle) {
+        lastTitle.classList.add('shimmer');
+      }
+    })();
+  </script>
+
+</body>
+</html>
